@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orion star - online & mobile free play gaming platforms online casino</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+          },
+          colors: {
+            espresso: {
+              950: '#120705',
+              900: '#1b0b08',
+              850: '#240f0b',
+              800: '#2f140e',
+              700: '#421c13',
+              600: '#5c271b',
+            },
+            crimson: {
+              900: '#5c0f0f',
+              800: '#7f1d1d',
+              700: '#991b1b',
+              600: '#b91c1c',
+            },
+            sunset: {
+              600: '#ea580c',
+              500: '#f97316',
+              400: '#fb923c',
+            },
+            gold: {
+              500: '#f59e0b',
+              400: '#fbbf24',
+              300: '#fcd34d',
+            }
+          },
+          animation: {
+            'float': 'float 4.5s ease-in-out infinite',
+            'float-slow': 'float 6s ease-in-out 1.5s infinite',
+            'pulse-warm': 'pulseWarm 2.8s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-10px) rotate(4deg)' },
+            },
+            pulseWarm: {
+              '0%, 100%': { boxShadow: '0 0 18px rgba(249, 115, 22, 0.45)' },
+              '50%': { boxShadow: '0 0 32px rgba(251, 191, 36, 0.8)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #120705;
+      color: #fff7ed;
+      overflow-x: hidden;
+    }
+
+    /* Warm Mahogany Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1b0b08;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7c2d12;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f97316;
+    }
+
+    .warm-bg-glow {
+      background-image:
+        radial-gradient(circle at 18% 10%, rgba(185, 28, 28, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(234, 88, 12, 0.22) 0%, transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.14) 0%, transparent 48%);
+    }
+
+    .club-panel {
+      background: linear-gradient(155deg, rgba(47, 20, 14, 0.9), rgba(24, 10, 7, 0.96));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 146, 60, 0.26);
+    }
+
+    .hero-crimson-gradient {
+      background: linear-gradient(125deg, #881313 0%, #b91c1c 42%, #ea580c 88%, #f59e0b 100%);
+    }
+
+    .promo-orange-gradient {
+      background: linear-gradient(135deg, #b45309 0%, #ea580c 52%, #f59e0b 100%);
+    }
+
+    .game-card-hover {
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .game-card-hover:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: #fbbf24;
+      box-shadow: 0 14px 30px -8px rgba(234, 88, 12, 0.55), 0 0 18px rgba(251, 191, 36, 0.35);
+    }
+
+    .gold-cta-btn {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #ea580c 100%);
+      color: #1b0b08;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.45);
+    }
+    .gold-cta-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 26px rgba(251, 191, 36, 0.7);
+    }
+
+    .sunset-btn {
+      background: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
+      box-shadow: 0 4px 18px rgba(234, 88, 12, 0.45);
+    }
+    .sunset-btn:hover {
+      filter: brightness(1.1);
+      box-shadow: 0 6px 24px rgba(249, 115, 22, 0.65);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(140px) rotate(540deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confettiFall 1.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="warm-bg-glow min-h-screen flex flex-col font-sans antialiased selection:bg-orange-500 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Outer Club Frame Shell -->
+  <div class="flex flex-1 min-h-screen relative">
+
+    <!-- Mobile Sidebar Overlay -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+    <!-- LEFT VERTICAL NAVIGATION SIDEBAR (Inspired by Reference Layout) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-68 lg:w-64 bg-espresso-900/98 border-r border-orange-500/25 flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shrink-0 shadow-2xl">
+      
+      <div class="p-4 overflow-y-auto no-scrollbar space-y-4">
+        <!-- Brand Header: ORION STAR -->
+        <div class="flex items-center justify-between">
+          <a href="#" class="flex items-center gap-2.5 group">
+            <!-- Golden Crowned Dice/Star Club Emblem -->
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 via-orange-500 to-red-700 p-0.5 shadow-lg shadow-orange-500/40 shrink-0">
+              <div class="w-full h-full bg-espresso-950 rounded-[10px] flex items-center justify-center">
+                <svg class="w-6 h-6 text-amber-400 group-hover:scale-110 transition-transform" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="min-w-0">
+              <span class="font-display font-black text-xs sm:text-sm tracking-wide bg-gradient-to-r from-amber-200 via-amber-400 to-orange-400 bg-clip-text text-transparent block leading-snug line-clamp-2">
+                Orion star - online & mobile free play gaming platforms online casino
+              </span>
+              <span class="text-[10px] text-orange-300 font-bold tracking-widest uppercase block mt-0.5">
+                SELENA ANDERSON VIP CLUB
+              </span>
+            </div>
+          </a>
+          <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg text-orange-200 hover:bg-white/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <!-- Mode Toggle Pill (Platforms / Free Play like reference Casino/Sport switch) -->
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-espresso-950 border border-orange-500/30">
+          <button onclick="selectCategory('all')" class="py-1.5 px-2 rounded-lg sunset-btn text-white font-bold text-[11px] uppercase tracking-wider shadow cursor-pointer">
+            Platforms
+          </button>
+          <button onclick="openDailyWheelModal()" class="py-1.5 px-2 rounded-lg text-orange-200 hover:text-white font-bold text-[11px] uppercase tracking-wider transition cursor-pointer">
+            Spin Wheel
+          </button>
+        </div>
+
+        <!-- Player VIP Level & XP Progress Card -->
+        <div class="p-3 rounded-2xl bg-gradient-to-br from-espresso-800 to-espresso-950 border border-amber-500/30 shadow-inner">
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-orange-600 to-amber-300 flex items-center justify-center font-display font-black text-xs text-espresso-950 shadow">
+                <span id="sidebar-lvl-badge">1</span>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-white flex items-center gap-1">
+                  <span>VIP LVL <span id="sidebar-lvl-text">1</span></span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-extrabold">CLUB</span>
+                </div>
+                <div class="text-[11px] text-orange-200/80 truncate max-w-[115px]" id="sidebar-username">VIP Guest</div>
+              </div>
+            </div>
+            <button onclick="openAuthModal()" class="text-[11px] font-bold text-amber-400 hover:text-amber-300 underline cursor-pointer">Edit</button>
+          </div>
+          <div class="w-full h-2 bg-espresso-950 rounded-full overflow-hidden border border-orange-500/25">
+            <div id="xp-progress-bar" class="h-full bg-gradient-to-r from-red-600 via-orange-500 to-amber-300 rounded-full transition-all duration-500" style="width: 35%"></div>
+          </div>
+          <div class="flex justify-between text-[10px] text-orange-200/70 mt-1">
+            <span><span id="xp-current">350</span> / 1,000 XP</span>
+            <span class="text-amber-300 font-semibold">Spin to Rank Up</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Links -->
+        <nav class="space-y-1">
+          <a href="#top-hero" onclick="selectCategory('all')" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/25 to-orange-600/15 border-l-4 border-amber-400 text-amber-200 font-bold text-xs uppercase tracking-wide">
+            <span>🏠</span> Home Lobby
+          </a>
+          <button onclick="openDailyWheelModal()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-orange-100/85 hover:text-white hover:bg-white/5 font-semibold text-xs transition cursor-pointer">
+            <span class="flex items-center gap-3"><span>🎡</span> Daily Spin Wheel</span>
+            <span class="px-1.5 py-0.5 rounded bg-amber-400 text-espresso-950 font-black text-[9px]">FREE</span>
+          </button>
+          <a href="#platforms-section" onclick="selectCategory('all')" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-orange-100/85 hover:text-white hover:bg-white/5 font-semibold text-xs transition">
+            <span>🎮</span> All 7 Platforms
+          </a>
+          <a href="#originals-section" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-orange-100/85 hover:text-white hover:bg-white/5 font-semibold text-xs transition">
+            <span>🎲</span> Selena Originals
+          </a>
+          <a href="#vip-rewards-section" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-orange-100/85 hover:text-white hover:bg-white/5 font-semibold text-xs transition">
+            <span>👑</span> Loyalty & VIP Club
+          </a>
+          <a href="#winners-section" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-orange-100/85 hover:text-white hover:bg-white/5 font-semibold text-xs transition">
+            <span>🏆</span> Live Winners Feed
+          </a>
+        </nav>
+
+        <!-- Direct Contact & Social Support Card (Highlighted like Support button in reference) -->
+        <div class="pt-2 border-t border-orange-500/25 space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">Direct Message Selena</span>
+            <button onclick="openAdminModal()" class="text-[10px] font-bold text-orange-300 hover:text-amber-300 underline cursor-pointer">
+              Edit Links
+            </button>
+          </div>
+
+          <!-- Direct Telegram Button -->
+          <a id="sidebar-tg-link" href="https://t.me/Ameliabutler36" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 rounded-xl sunset-btn border border-amber-300/40 text-white transition group shadow-lg">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-7 h-7 rounded-lg bg-sky-500 flex items-center justify-center text-white shrink-0 shadow">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold leading-tight truncate">Telegram DM</div>
+                <div id="sidebar-tg-handle" class="text-[10px] text-amber-200 font-semibold truncate">@Ameliabutler36</div>
+              </div>
+            </div>
+            <span class="text-amber-200 font-bold text-xs group-hover:translate-x-0.5 transition-transform">›</span>
+          </a>
+
+          <!-- Direct Facebook Button -->
+          <a id="sidebar-fb-link" href="https://www.facebook.com/share/1MhdxiPXsR/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-espresso-800 hover:bg-espresso-700 border border-orange-400/35 text-white transition group">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white shrink-0 shadow">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold leading-tight truncate">Facebook Page</div>
+                <div id="sidebar-fb-handle" class="text-[10px] text-orange-200 truncate">Selena Anderson</div>
+              </div>
+            </div>
+            <span class="text-orange-300 font-bold text-xs group-hover:translate-x-0.5 transition-transform">›</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Studio Upload Button -->
+      <div class="p-3.5 border-t border-orange-500/20 bg-espresso-950/80">
+        <button onclick="openAdminModal()" class="w-full py-2.5 px-3 rounded-xl bg-espresso-800 hover:bg-espresso-700 border border-amber-400/35 text-xs font-bold text-amber-300 flex items-center justify-center gap-2 transition cursor-pointer">
+          <span>⚙️</span> Upload Links & Games
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP BAR (Matches Reference Top Header with Nav Tabs, Gold Balance Pill & Search) -->
+      <header class="sticky top-0 z-20 bg-espresso-900/90 backdrop-blur-xl border-b border-orange-500/25 px-4 lg:px-8 py-3">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          
+          <!-- Left: Mobile Menu + Quick Nav Tabs -->
+          <div class="flex items-center gap-2 sm:gap-4">
+            <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-xl bg-espresso-800 border border-orange-500/35 text-amber-300">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+
+            <nav class="hidden md:flex items-center gap-1.5">
+              <a href="#top-hero" class="px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 font-bold text-xs flex items-center gap-1.5">
+                <span>🏠</span> Home
+              </a>
+              <a href="#platforms-section" class="px-3 py-1.5 rounded-lg text-orange-100/80 hover:text-amber-300 font-semibold text-xs transition">
+                Platforms
+              </a>
+              <button onclick="openDailyWheelModal()" class="px-3 py-1.5 rounded-lg text-orange-100/80 hover:text-amber-300 font-semibold text-xs transition cursor-pointer">
+                Rewards
+              </button>
+              <a href="#winners-section" class="px-3 py-1.5 rounded-lg text-orange-100/80 hover:text-amber-300 font-semibold text-xs transition">
+                Live Wins
+              </a>
+            </nav>
+
+            <!-- Compact Search Input -->
+            <div class="relative w-44 sm:w-56">
+              <svg class="w-3.5 h-3.5 text-amber-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input id="search-input" type="text" oninput="renderGames()" placeholder="Search Juwa, Orion..." class="w-full pl-8 pr-3 py-1.5 rounded-xl bg-espresso-950 border border-orange-500/30 focus:border-amber-400 focus:outline-none text-xs text-white placeholder-orange-200/45" />
+            </div>
+          </div>
+
+          <!-- Right: Gold Balance Pill + Direct Telegram & Facebook Pills -->
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <!-- Gold Coin Balance Pill (Inspired by Reference Top-Right Pill) -->
+            <div class="flex items-center gap-2 bg-espresso-950 border border-amber-400/50 rounded-full pl-3 pr-1 py-1 shadow-inner">
+              <div class="flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center text-[11px] font-black text-espresso-950 shadow">★</span>
+                <span id="coin-balance" class="font-display font-extrabold text-xs sm:text-sm text-amber-300">10,000</span>
+              </div>
+              <button onclick="claimDailyBonus()" class="px-3 py-1 rounded-full sunset-btn text-white font-extrabold text-[11px] uppercase tracking-wide cursor-pointer">
+                + Free Coins
+              </button>
+          <!-- Right: Direct Telegram & Facebook Pills -->
+          <div class="flex items-center gap-2 sm:gap-2.5">
+            <!-- Direct Telegram Quick Pill -->
+            <a id="header-tg-link" href="https://t.me/Ameliabutler36" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-300 font-bold text-xs transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+              <span>@Ameliabutler36</span>
+            </a>
+
+            <!-- Direct Facebook Quick Pill -->
+            <a id="header-fb-link" href="https://www.facebook.com/share/1MhdxiPXsR/" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-600/20 hover:bg-blue-600/30 border border-blue-400/50 text-blue-300 font-bold text-xs transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+              <span>Facebook</span>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN SCROLLABLE CONTENT -->
+      <main id="top-hero" class="flex-1 px-4 lg:px-8 py-6 max-w-7xl w-full mx-auto space-y-7">
+
+        <!-- 1. HERO BANNER: "WELCOME TO SELENA ANDERSON GAMING CLUB" (Crimson-Red to Sunset-Orange Gradient like Reference) -->
+        <section class="relative rounded-3xl overflow-hidden border-2 border-amber-400/60 hero-crimson-gradient p-6 sm:p-9 shadow-[0_18px_50px_rgba(185,28,28,0.45)]">
+          <!-- Decorative Lanterns, Gold Corner Frame & Glows -->
+          <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-amber-300/80 rounded-tl-lg pointer-events-none"></div>
+          <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-amber-300/80 rounded-br-lg pointer-events-none"></div>
+          <div class="absolute -right-16 -bottom-16 w-72 h-72 bg-amber-300/25 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 grid lg:grid-cols-12 gap-6 items-center">
+            <!-- Left Text & CTA Buttons -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/35 border border-amber-300/50 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-amber-300 animate-ping"></span>
+                <span class="text-[11px] font-extrabold tracking-wider text-amber-200 uppercase">Hosted by Selena Anderson • Online & Mobile Club</span>
+              </div>
+
+              <h1 class="font-display font-black text-xl sm:text-2xl lg:text-3xl leading-snug text-white drop-shadow">
+                <span class="text-amber-300">Orion star - online & mobile free play gaming platforms online casino</span>
+              </h1>
+
+              <p class="text-orange-50/95 text-xs sm:text-sm max-w-xl leading-relaxed font-medium">
+                Play <strong>Juwa, Game Vault, Milky Way, Fire Kirin, Orion Star, VBlink & Ultra Panda</strong> plus instant free-play mini-games! Message Selena directly on Telegram or connect on Facebook for VIP perks and instant support.
+              </p>
+
+              <!-- Direct Action Buttons -->
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a id="hero-tg-link" href="https://t.me/Ameliabutler36" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full gold-cta-btn font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 transition">
+                  <svg class="w-4 h-4 text-sky-700" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                  Message @Ameliabutler36
+                </a>
+
+                <a id="hero-fb-link" href="https://www.facebook.com/share/1MhdxiPXsR/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-espresso-950/75 hover:bg-espresso-950 border border-amber-300/60 text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition">
+                  <svg class="w-4 h-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                  Follow Facebook
+                </a>
+
+                <button onclick="openDailyWheelModal()" class="px-4 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/40 text-white font-bold text-xs uppercase tracking-wider cursor-pointer transition">
+                  🎡 Spin Free Wheel
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Custom Mascot & Golden Trophy Illustration (Inspired by Reference Mascots) -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-xs flex flex-col items-center">
+                <svg viewBox="0 0 240 200" class="w-60 h-48 animate-float drop-shadow-[0_14px_26px_rgba(0,0,0,0.55)]" fill="none">
+                  <defs>
+                    <linearGradient id="trophyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fef9c3"/>
+                      <stop offset="45%" stop-color="#fbbf24"/>
+                      <stop offset="100%" stop-color="#b45309"/>
+                    </linearGradient>
+                    <radialGradient id="luckyAura" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fde047" stop-opacity="0.7"/>
+                      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Warm Aura -->
+                  <circle cx="120" cy="100" r="88" fill="url(#luckyAura)"/>
+                  <!-- Floating Gold Coins -->
+                  <circle cx="42" cy="58" r="14" fill="url(#trophyGold)" stroke="#fff" stroke-width="2"/>
+                  <text x="42" y="63" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="13" fill="#78350f">★</text>
+                  <circle cx="198" cy="52" r="16" fill="url(#trophyGold)" stroke="#fff" stroke-width="2"/>
+                  <text x="198" y="57" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="14" fill="#78350f">7</text>
+                  <circle cx="192" cy="142" r="12" fill="url(#trophyGold)" stroke="#fff" stroke-width="1.5"/>
+                  <text x="192" y="146" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="11" fill="#78350f">$</text>
+                  <!-- Crowned Lucky Fox/Cat Mascot -->
+                  <!-- Ears -->
+                  <polygon points="75,65 86,28 106,54" fill="#fff7ed" stroke="#f59e0b" stroke-width="2.5"/>
+                  <polygon points="165,65 154,28 134,54" fill="#fff7ed" stroke="#f59e0b" stroke-width="2.5"/>
+                  <!-- Golden Crown -->
+                  <path d="M98 42L104 22L120 34L136 22L142 42H98Z" fill="url(#trophyGold)" stroke="#ffffff" stroke-width="1.5"/>
+                  <!-- Head -->
+                  <ellipse cx="120" cy="86" rx="46" ry="38" fill="#fff7ed" stroke="#fbbf24" stroke-width="3"/>
+                  <!-- Festive Red Hood Trim -->
+                  <path d="M74 88C74 115 94 128 120 128C146 128 166 115 166 88" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+                  <!-- Eyes & Smile -->
+                  <circle cx="103" cy="82" r="5.5" fill="#1b0b08"/>
+                  <circle cx="137" cy="82" r="5.5" fill="#1b0b08"/>
+                  <circle cx="105" cy="80" r="2" fill="#ffffff"/>
+                  <circle cx="139" cy="80" r="2" fill="#ffffff"/>
+                  <ellipse cx="120" cy="91" rx="4.5" ry="3" fill="#ea580c"/>
+                  <path d="M111 98Q120 107 129 98" stroke="#1b0b08" stroke-width="2.5" stroke-linecap="round"/>
+                  <!-- Golden Champion Cup -->
+                  <path d="M94 134H146L138 164H102L94 134Z" fill="url(#trophyGold)" stroke="#ffffff" stroke-width="2"/>
+                  <rect x="113" y="164" width="14" height="12" fill="url(#trophyGold)"/>
+                  <rect x="102" y="176" width="36" height="8" rx="4" fill="#78350f" stroke="#fbbf24" stroke-width="1.5"/>
+                  <text x="120" y="153" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="11" fill="#78350f">VIP</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. THREE VIBRANT PROMO FEATURE CARDS (Exact 3-Column Style from Reference) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Card 1: Gaming Platforms (Crimson-Red Card) -->
+          <div onclick="document.getElementById('platforms-section').scrollIntoView({behavior:'smooth'})" class="cursor-pointer rounded-2xl p-5 bg-gradient-to-br from-[#991b1b] via-[#b91c1c] to-[#7f1d1d] border border-amber-400/50 flex items-center justify-between gap-3 shadow-xl hover:scale-[1.02] transition">
+            <div class="space-y-2">
+              <h3 class="font-display font-black text-base sm:text-lg text-amber-300 uppercase">7 GAMING PLATFORMS</h3>
+              <p class="text-xs text-orange-100 leading-relaxed">Juwa, Game Vault, Milky Way, Fire Kirin, Orion Star, VBlink & Ultra Panda.</p>
+              <span class="w-7 h-7 rounded-full bg-amber-400 text-espresso-950 font-black flex items-center justify-center text-sm shadow">›</span>
+            </div>
+            <div class="text-5xl shrink-0 drop-shadow-lg">🎰</div>
+          </div>
+
+          <!-- Card 2: Claim Rewards / Spin Wheel (Bright Sunset-Gold Card) -->
+          <div onclick="openDailyWheelModal()" class="cursor-pointer rounded-2xl p-5 promo-orange-gradient border border-yellow-200/70 flex items-center justify-between gap-3 shadow-xl hover:scale-[1.02] transition">
+            <div class="space-y-2">
+              <h3 class="font-display font-black text-base sm:text-lg text-white uppercase drop-shadow">SPIN & VIP PERKS</h3>
+              <p class="text-xs text-amber-50 leading-relaxed">Spin the Golden Fortune Wheel & unlock VIP Star ranks!</p>
+              <span class="w-7 h-7 rounded-full bg-espresso-950 text-amber-300 font-black flex items-center justify-center text-sm shadow">›</span>
+            </div>
+            <div class="text-5xl shrink-0 drop-shadow-lg">🏆</div>
+          </div>
+
+          <!-- Card 3: Direct Message Selena on Telegram & Facebook (Deep Crimson-Orange Card) -->
+          <div class="rounded-2xl p-5 bg-gradient-to-br from-[#9a3412] via-[#7c2d12] to-[#451a03] border border-amber-400/50 flex flex-col justify-between gap-3 shadow-xl">
+            <div>
+              <h3 class="font-display font-black text-base sm:text-lg text-amber-300 uppercase">DIRECT SUPPORT & VIP</h3>
+              <p class="text-xs text-orange-100 mt-1">Message Selena directly on Telegram or follow on Facebook:</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <a id="card-tg-link" href="https://t.me/Ameliabutler36" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition">
+                <span>Telegram</span>
+                <span>↗</span>
+              </a>
+              <a id="card-fb-link" href="https://www.facebook.com/share/1MhdxiPXsR/" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow transition">
+                <span>Facebook</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. FEATURED 7 GAMING PLATFORMS SECTION (With Custom Vector Emblem Logos) -->
+        <section id="platforms-section" class="space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-espresso-950 font-black text-sm shadow">★</span>
+              <div>
+                <h2 class="font-display font-extrabold text-base sm:text-xl text-white">FEATURED ONLINE & MOBILE PLATFORMS</h2>
+                <p class="text-xs text-orange-200/75">Click any platform to test Free-Play mode or message Selena on Telegram</p>
+              </div>
+            </div>
+
+            <!-- Carousel & Category Quick Controls (Matches Reference Circular Orange Arrows) -->
+            <div class="flex items-center gap-2">
+              <button onclick="openAdminModal()" class="px-3 py-1.5 rounded-full bg-espresso-800 hover:bg-espresso-700 border border-amber-400/40 text-amber-300 font-bold text-xs cursor-pointer">
+                + Add Game
+              </button>
+              <button onclick="scrollPlatforms(-320)" aria-label="Scroll Left" class="w-8 h-8 rounded-full sunset-btn text-white font-black flex items-center justify-center shadow cursor-pointer">‹</button>
+              <button onclick="scrollPlatforms(320)" aria-label="Scroll Right" class="w-8 h-8 rounded-full sunset-btn text-white font-black flex items-center justify-center shadow cursor-pointer">›</button>
+            </div>
+          </div>
+
+          <!-- 7 Platforms Grid -->
+          <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            <!-- Populated dynamically with Juwa, Game Vault, Milky Way, Fire Kirin, Orion Star, VBlink, Ultra Panda -->
+          </div>
+        </section>
+
+        <!-- 4. SELENA ANDERSON ORIGINALS (Playable Mini-Games Row like Reference "Original" Row) -->
+        <section id="originals-section" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-red-500 to-amber-500 flex items-center justify-center text-white font-black text-sm shadow">🎲</span>
+              <div>
+                <h2 class="font-display font-extrabold text-base sm:text-xl text-white">SELENA ANDERSON ORIGINALS (INSTANT ARCADE)</h2>
+                <p class="text-xs text-orange-200/75">Try interactive Wheel, Lucky Dice, Treasure Mines & Platform Demos right in your browser</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- Original 1: Golden Fortune Wheel -->
+            <div onclick="openDailyWheelModal()" class="game-card-hover cursor-pointer rounded-2xl overflow-hidden bg-gradient-to-b from-purple-700 via-fuchsia-800 to-espresso-950 border border-orange-400/35 p-4 flex flex-col justify-between h-48 relative group">
+              <span class="self-start px-2 py-0.5 rounded bg-black/50 text-[10px] font-extrabold text-amber-300">UP TO 5,000x</span>
+              <div class="my-auto text-center text-5xl group-hover:rotate-45 transition-transform duration-500">🎡</div>
+              <div class="flex items-center justify-between pt-2 border-t border-white/15">
+                <span class="font-display font-black text-xs sm:text-sm text-white">GOLDEN WHEEL</span>
+                <span class="text-[11px] font-bold text-amber-300">PLAY ›</span>
+              </div>
+            </div>
+
+            <!-- Original 2: Lucky High-Low Dice -->
+            <div onclick="openDiceModal()" class="game-card-hover cursor-pointer rounded-2xl overflow-hidden bg-gradient-to-b from-red-600 via-rose-800 to-espresso-950 border border-orange-400/35 p-4 flex flex-col justify-between h-48 relative group">
+              <span class="self-start px-2 py-0.5 rounded bg-black/50 text-[10px] font-extrabold text-amber-300">2.0x – 6.0x</span>
+              <div class="my-auto text-center text-5xl group-hover:scale-110 transition-transform">🎲</div>
+              <div class="flex items-center justify-between pt-2 border-t border-white/15">
+                <span class="font-display font-black text-xs sm:text-sm text-white">LUCKY DICE</span>
+                <span class="text-[11px] font-bold text-amber-300">PLAY ›</span>
+              </div>
+            </div>
+
+            <!-- Original 3: Dragon Treasure Mines -->
+            <div onclick="openMinesModal()" class="game-card-hover cursor-pointer rounded-2xl overflow-hidden bg-gradient-to-b from-amber-500 via-orange-700 to-espresso-950 border border-orange-400/35 p-4 flex flex-col justify-between h-48 relative group">
+              <span class="self-start px-2 py-0.5 rounded bg-black/50 text-[10px] font-extrabold text-amber-200">INSTANT GEMS</span>
+              <div class="my-auto text-center text-5xl group-hover:scale-110 transition-transform">💎</div>
+              <div class="flex items-center justify-between pt-2 border-t border-white/15">
+                <span class="font-display font-black text-xs sm:text-sm text-white">TREASURE MINES</span>
+                <span class="text-[11px] font-bold text-amber-300">PLAY ›</span>
+              </div>
+            </div>
+
+            <!-- Original 4: Cosmic 1000x Limbo -->
+            <div onclick="openGameModal(1)" class="game-card-hover cursor-pointer rounded-2xl overflow-hidden bg-gradient-to-b from-emerald-600 via-teal-800 to-espresso-950 border border-orange-400/35 p-4 flex flex-col justify-between h-48 relative group">
+              <span class="self-start px-2 py-0.5 rounded bg-black/50 text-[10px] font-extrabold text-emerald-200">40X • 500X • 1000X</span>
+              <div class="my-auto text-center text-5xl group-hover:scale-110 transition-transform">🚀</div>
+              <div class="flex items-center justify-between pt-2 border-t border-white/15">
+                <span class="font-display font-black text-xs sm:text-sm text-white">ORION SLOTS</span>
+                <span class="text-[11px] font-bold text-amber-300">PLAY ›</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. WIDE COMMUNITY & DIRECT CONTACT BANNER (Matches Mid-Page Orange Banner in Reference) -->
+        <section class="relative rounded-3xl overflow-hidden promo-orange-gradient border-2 border-amber-300/70 p-6 sm:p-8 shadow-2xl">
+          <div class="grid md:grid-cols-12 gap-6 items-center">
+            <!-- Left Festive Dragon/Coin Illustration -->
+            <div class="md:col-span-4 flex justify-center">
+              <div class="relative flex items-center gap-2">
+                <div class="w-24 h-24 rounded-2xl bg-espresso-950/85 border-2 border-amber-300 flex flex-col items-center justify-center p-2 shadow-xl -rotate-6">
+                  <span class="text-3xl">🐉</span>
+                  <span class="font-display font-black text-[10px] text-amber-300 mt-1">VIP CLUB</span>
+                </div>
+                <div class="w-24 h-24 rounded-2xl bg-espresso-950/85 border-2 border-amber-300 flex flex-col items-center justify-center p-2 shadow-xl rotate-6">
+                  <span class="text-3xl">👑</span>
+                  <span class="font-display font-black text-[10px] text-amber-300 mt-1">24/7 FAST</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Community Copy & Direct Telegram/Facebook Buttons -->
+            <div class="md:col-span-8 space-y-3 text-center md:text-left">
+              <h2 class="font-display font-black text-xl sm:text-2xl lg:text-3xl text-white uppercase drop-shadow">
+                POWERED BY COMMUNITY & <span class="text-espresso-950">INSTANT DIRECT SUPPORT</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-amber-50 font-medium max-w-2xl">
+                Connect directly with <strong>Selena Anderson</strong> on Telegram (<strong>@Ameliabutler36</strong>) or visit our official Facebook page for daily free-play giveaways, mobile platform access, and VIP rewards!
+              </p>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+                <a id="banner-tg-link" href="https://t.me/Ameliabutler36" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-espresso-950 hover:bg-espresso-900 text-amber-300 border border-amber-300 font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg transition">
+                  <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                  Message on Telegram (@Ameliabutler36)
+                </a>
+                <a id="banner-fb-link" href="https://www.facebook.com/share/1MhdxiPXsR/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white border border-white/40 font-display font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg transition">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                  Join Facebook Page
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. VIP LOYALTY CLUB TIERS -->
+        <section id="vip-rewards-section" class="club-panel rounded-3xl p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">Loyalty Rewards Track</span>
+              <h2 class="font-display font-black text-lg sm:text-xl text-white">SELENA ANDERSON VIP CLUB</h2>
+            </div>
+            <a href="https://t.me/Ameliabutler36" target="_blank" rel="noopener noreferrer" class="self-start sm:self-auto px-4 py-2 rounded-full gold-cta-btn font-bold text-xs uppercase">
+              Message Selena for VIP
+            </a>
+          </div>
+          <div id="vip-tiers-container" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- 7. LIVE FREE-PLAY WINNERS TABLE -->
+        <section id="winners-section" class="club-panel rounded-3xl p-6 space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+              <h2 class="font-display font-extrabold text-base sm:text-lg text-white">LIVE COMMUNITY ACTIVITY FEED</h2>
+            </div>
+            <span class="text-xs text-orange-200/75">Updated in real time as members play</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="text-[11px] uppercase tracking-wider text-amber-300/80 border-b border-orange-500/25">
+                  <th class="py-2.5 px-4">Platform / Game</th>
+                  <th class="py-2.5 px-4">Player</th>
+                  <th class="py-2.5 px-4">Mode</th>
+                  <th class="py-2.5 px-4">Multiplier</th>
+                  <th class="py-2.5 px-4 text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body" class="divide-y divide-orange-500/15 text-xs sm:text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="border-t border-orange-500/25 bg-espresso-950 mt-8">
+        <div class="max-w-7xl mx-auto px-4 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 via-orange-500 to-amber-300 flex items-center justify-center font-display font-black text-espresso-950 shadow">👑</div>
+            <div>
+              <div class="font-display font-black text-xs sm:text-sm text-amber-300">Orion star - online & mobile free play gaming platforms online casino</div>
+              <div class="text-xs text-orange-200/70">Selena Anderson Club • Online & Mobile Free-Play Entertainment</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a id="footer-tg-link" href="https://t.me/Ameliabutler36" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full sunset-btn text-white text-xs font-bold flex items-center gap-2 shadow transition">
+              <span>Telegram (@Ameliabutler36)</span>
+            </a>
+            <a id="footer-fb-link" href="https://www.facebook.com/share/1MhdxiPXsR/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-blue-600/25 hover:bg-blue-600/40 border border-blue-400/50 text-blue-200 text-xs font-bold transition">
+              Facebook Page
+            </a>
+            <button onclick="openAdminModal()" class="px-4 py-2 rounded-full bg-espresso-800 hover:bg-espresso-700 border border-amber-400/40 text-amber-300 text-xs font-bold cursor-pointer">
+              Manage Links & Games
+            </button>
+          </div>
+        </div>
+        <div class="border-t border-white/5 py-4 px-4 text-center text-[11px] text-orange-200/45">
+          © 2026 SELENA ANDERSON GAMING CLUB. All virtual coins and mini-games are 100% Free-to-Play for entertainment.
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: PLATFORM FREE-PLAY ARCADE MODAL                  -->
+  <!-- ========================================================= -->
+  <div id="game-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div id="game-modal-box" class="club-panel rounded-3xl max-w-lg w-full p-6 border-2 border-amber-400/60 shadow-2xl relative overflow-hidden">
+      <div class="flex items-center justify-between pb-4 border-b border-orange-500/25">
+        <div class="flex items-center gap-3">
+          <div id="modal-game-icon" class="w-12 h-12 rounded-2xl bg-espresso-950 border border-amber-400/50 flex items-center justify-center p-1 shadow overflow-hidden"></div>
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">● Free-Play Demo Mode</span>
+            <h3 id="modal-game-title" class="font-display font-black text-lg text-white">Orion Star</h3>
+          </div>
+        </div>
+        <button onclick="closeGameModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-orange-200 cursor-pointer">✕</button>
+      </div>
+
+      <div class="my-5 p-5 rounded-2xl bg-espresso-950 border border-orange-500/35 text-center space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-amber-300 font-display font-bold">● Demo Preview Mode</span>
+          <span class="text-amber-200 font-semibold" id="modal-platform-tag">Web & Mobile Ready</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 py-4 px-3 rounded-2xl bg-gradient-to-b from-crimson-900/70 to-espresso-900 border border-amber-400/40 shadow-inner">
+          <div id="reel-1" class="h-20 rounded-xl bg-espresso-950 border border-orange-500/40 flex items-center justify-center text-4xl shadow">👑</div>
+          <div id="reel-2" class="h-20 rounded-xl bg-espresso-950 border border-orange-500/40 flex items-center justify-center text-4xl shadow">🔥</div>
+          <div id="reel-3" class="h-20 rounded-xl bg-espresso-950 border border-orange-500/40 flex items-center justify-center text-4xl shadow">⭐</div>
+        </div>
+
+        <p id="game-result-msg" class="text-sm font-bold text-amber-200 min-h-[24px]">
+          Test a quick demo spin!
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button onclick="playFreeSpin()" class="px-6 py-3 rounded-xl gold-cta-btn font-display font-extrabold text-xs uppercase tracking-wider cursor-pointer">
+            ★ Demo Spin
+          </button>
+        </div>
+      </div>
+
+      <!-- Direct Message Selena Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs">
+        <span class="text-orange-100 font-semibold">Need account setup or VIP access?</span>
+        <div class="flex items-center gap-2">
+          <a id="modal-tg-link" href="https://t.me/Ameliabutler36" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full sunset-btn text-white font-extrabold flex items-center gap-1.5 shadow transition">
+            <span>Message @Ameliabutler36</span>
+            <span>↗</span>
+          </a>
+          <a id="modal-fb-link" href="https://www.facebook.com/share/1MhdxiPXsR/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold shadow transition">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: GOLDEN DAILY BONUS SPIN WHEEL                    -->
+  <!-- ========================================================= -->
+  <div id="wheel-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="club-panel rounded-3xl max-w-md w-full p-6 border-2 border-amber-400/60 shadow-2xl text-center space-y-5 relative overflow-hidden">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-black text-lg text-amber-300">🎡 GOLDEN FORTUNE WHEEL</h3>
+        <button onclick="closeDailyWheelModal()" class="p-1.5 rounded-lg bg-white/10 text-orange-200 cursor-pointer">✕</button>
+      </div>
+
+      <!-- Animated Wheel SVG -->
+      <div class="relative w-56 h-56 mx-auto flex items-center justify-center">
+        <!-- Top Pointer -->
+        <div class="absolute -top-2 z-20 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-amber-300 drop-shadow"></div>
+        <svg id="fortune-wheel-svg" viewBox="0 0 200 200" class="w-52 h-52 transition-transform duration-[2600ms] ease-out drop-shadow-[0_0_20px_rgba(251,191,36,0.45)]">
+          <circle cx="100" cy="100" r="96" fill="#1b0b08" stroke="#fbbf24" stroke-width="6"/>
+          <path d="M100,100 L100,8 A92,92 0 0,1 180,54 Z" fill="#b91c1c"/>
+          <path d="M100,100 L180,54 A92,92 0 0,1 180,146 Z" fill="#ea580c"/>
+          <path d="M100,100 L180,146 A92,92 0 0,1 100,192 Z" fill="#d97706"/>
+          <path d="M100,100 L100,192 A92,92 0 0,1 20,146 Z" fill="#991b1b"/>
+          <path d="M100,100 L20,146 A92,92 0 0,1 20,54 Z" fill="#c2410c"/>
+          <path d="M100,100 L20,54 A92,92 0 0,1 100,8 Z" fill="#f59e0b"/>
+          <text x="132" y="48" fill="#fff" font-family="Orbitron" font-weight="900" font-size="11" transform="rotate(30 132 48)">+2,500</text>
+          <text x="155" y="104" fill="#fff" font-family="Orbitron" font-weight="900" font-size="11" transform="rotate(90 155 104)">+1,000</text>
+          <text x="128" y="158" fill="#fff" font-family="Orbitron" font-weight="900" font-size="11" transform="rotate(150 128 158)">+5,000</text>
+          <text x="68" y="156" fill="#fff" font-family="Orbitron" font-weight="900" font-size="11" transform="rotate(210 68 156)">+1,500</text>
+          <text x="45" y="102" fill="#fff" font-family="Orbitron" font-weight="900" font-size="11" transform="rotate(270 45 102)">+3,000</text>
+          <text x="68" y="48" fill="#1b0b08" font-family="Orbitron" font-weight="900" font-size="11" transform="rotate(330 68 48)">+10,000</text>
+          <circle cx="100" cy="100" r="22" fill="#fde047" stroke="#1b0b08" stroke-width="4"/>
+          <text x="100" y="104" text-anchor="middle" fill="#1b0b08" font-family="Orbitron" font-weight="900" font-size="10">SPIN</text>
+        </svg>
+      </div>
+
+      <p id="wheel-status-msg" class="text-xs sm:text-sm font-bold text-orange-100">
+        Spin the Golden Wheel for VIP XP & rank progress!
+      </p>
+
+      <button id="spin-wheel-btn" onclick="spinFortuneWheel()" class="w-full py-3 rounded-full gold-cta-btn font-display font-black text-xs uppercase tracking-wider cursor-pointer">
+        ★ Spin Golden Fortune Wheel
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: LUCKY DICE MINI-GAME MODAL                       -->
+  <!-- ========================================================= -->
+  <div id="dice-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="club-panel rounded-3xl max-w-md w-full p-6 border-2 border-amber-400/60 shadow-2xl text-center space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-black text-lg text-amber-300">🎲 SELENA'S LUCKY DICE</h3>
+        <button onclick="closeDiceModal()" class="p-1.5 rounded-lg bg-white/10 text-orange-200 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-orange-100">Pick High (8–12) or Low (2–6) and roll the twin golden dice!</p>
+      <div class="flex items-center justify-center gap-4 py-4">
+        <div id="die-1" class="w-16 h-16 rounded-2xl bg-white text-espresso-950 font-display font-black text-3xl flex items-center justify-center shadow-lg border-2 border-amber-400">5</div>
+        <div id="die-2" class="w-16 h-16 rounded-2xl bg-white text-espresso-950 font-display font-black text-3xl flex items-center justify-center shadow-lg border-2 border-amber-400">4</div>
+      </div>
+      <p id="dice-result-msg" class="text-xs font-bold text-amber-300 min-h-[20px]">Select High or Low to roll</p>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="rollLuckyDice('low')" class="py-3 rounded-xl sunset-btn text-white font-display font-extrabold text-xs uppercase cursor-pointer">
+          Roll Low (2–6)
+        </button>
+        <button onclick="rollLuckyDice('high')" class="py-3 rounded-xl gold-cta-btn font-display font-extrabold text-xs uppercase cursor-pointer">
+          Roll High (8–12)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: TREASURE MINES MINI-GAME MODAL                   -->
+  <!-- ========================================================= -->
+  <div id="mines-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="club-panel rounded-3xl max-w-md w-full p-6 border-2 border-amber-400/60 shadow-2xl text-center space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-black text-lg text-amber-300">💎 DRAGON TREASURE MINES</h3>
+        <button onclick="closeMinesModal()" class="p-1.5 rounded-lg bg-white/10 text-orange-200 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-orange-100">Tap tiles to uncover Golden Gems. Watch out for the Fire Bomb!</p>
+      <div id="mines-grid" class="grid grid-cols-3 gap-2.5 max-w-[260px] mx-auto py-2">
+        <!-- 9 Tiles generated by JS -->
+      </div>
+      <p id="mines-status-msg" class="text-xs font-bold text-amber-200">Tap any golden tile to reveal a prize!</p>
+      <button onclick="resetMinesGame()" class="px-5 py-2.5 rounded-full gold-cta-btn font-display font-extrabold text-xs uppercase cursor-pointer">
+        New Treasure Board
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 5: UPLOAD / EDIT TELEGRAM, FACEBOOK & CUSTOM GAMES  -->
+  <!-- ========================================================= -->
+  <div id="admin-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="club-panel rounded-3xl max-w-lg w-full p-6 border-2 border-amber-400/50 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-orange-500/25">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Selena Anderson Studio</span>
+          <h3 class="font-display font-bold text-lg text-white">Manage Telegram, Facebook & Games</h3>
+        </div>
+        <button onclick="closeAdminModal()" class="p-2 rounded-xl bg-white/10 text-orange-200 cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="saveSocialLinks(event)" class="space-y-3 p-4 rounded-2xl bg-espresso-950 border border-orange-500/30">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">1. Telegram & Facebook Links</h4>
+        <div>
+          <label class="block text-xs text-orange-100 mb-1">Telegram Direct Link</label>
+          <input id="input-tg-url" type="url" required class="w-full px-3.5 py-2 rounded-xl bg-espresso-900 border border-orange-500/35 text-xs text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-orange-100 mb-1">Telegram Handle</label>
+          <input id="input-tg-handle" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-espresso-900 border border-orange-500/35 text-xs text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-orange-100 mb-1">Facebook Page URL</label>
+          <input id="input-fb-url" type="url" required class="w-full px-3.5 py-2 rounded-xl bg-espresso-900 border border-orange-500/35 text-xs text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-orange-100 mb-1">Facebook Display Label</label>
+          <input id="input-fb-handle" type="text" required class="w-full px-3.5 py-2 rounded-xl bg-espresso-900 border border-orange-500/35 text-xs text-white" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl gold-cta-btn font-extrabold text-xs uppercase tracking-wider cursor-pointer">
+          Save Social Links
+        </button>
+      </form>
+
+      <form onsubmit="addCustomGame(event)" class="space-y-3 p-4 rounded-2xl bg-espresso-950 border border-orange-500/30">
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300">2. Upload New Game Platform Card</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-orange-100 mb-1">Platform / Game Name</label>
+            <input id="new-game-title" type="text" required placeholder="e.g., Panda Master" class="w-full px-3 py-2 rounded-xl bg-espresso-900 border border-orange-500/35 text-xs text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-orange-100 mb-1">Emoji / Icon</label>
+            <input id="new-game-icon" type="text" value="🔥" maxlength="4" class="w-full px-3 py-2 rounded-xl bg-espresso-900 border border-orange-500/35 text-xs text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-orange-100 mb-1">Subtitle / Tagline</label>
+          <input id="new-game-provider" type="text" value="Mobile & Online Free Play" class="w-full px-3 py-2 rounded-xl bg-espresso-900 border border-orange-500/35 text-xs text-white" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl sunset-btn text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer">
+          + Add Game Card
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 6: PLAYER NICKNAME MODAL                            -->
+  <!-- ========================================================= -->
+  <div id="auth-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="club-panel rounded-3xl max-w-sm w-full p-6 border-2 border-amber-400/50 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-base text-amber-300">SELENA CLUB VIP PASS</h3>
+        <button onclick="closeAuthModal()" class="p-1.5 rounded-lg bg-white/10 text-orange-200 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-orange-100">Set your player nickname to track your VIP rank and free-play rewards.</p>
+      <form onsubmit="savePlayerProfile(event)" class="space-y-3">
+        <input id="player-name-input" type="text" required placeholder="Your Nickname..." class="w-full px-4 py-2.5 rounded-xl bg-espresso-950 border border-orange-500/40 text-sm text-white focus:border-amber-400 focus:outline-none" />
+        <button type="submit" class="w-full py-3 rounded-xl gold-cta-btn font-display font-extrabold text-xs uppercase tracking-wider cursor-pointer">
+          Save VIP Nickname
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT LOGIC                                          -->
+  <!-- ========================================================= -->
+  <script>
+    // Custom High-Detail Vector Logos for the 7 Featured Platforms
+    const platformLogos = {
+      juwa: `
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_6px_18px_rgba(236,72,153,0.65)]" fill="none">
+          <defs>
+            <linearGradient id="juwaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f43f5e"/>
+              <stop offset="50%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#3b82f6"/>
+            </linearGradient>
+            <linearGradient id="juwaGold" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="52" fill="url(#juwaBg)" stroke="url(#juwaGold)" stroke-width="4"/>
+          <path d="M32 45L42 28L60 40L78 28L88 45H32Z" fill="url(#juwaGold)" stroke="#fff" stroke-width="1.5"/>
+          <text x="60" y="75" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="22" fill="#ffffff" letter-spacing="1">JUWA</text>
+          <rect x="34" y="82" width="52" height="14" rx="7" fill="#1e1b4b" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="60" y="92" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="800" font-size="9" fill="#fde047">777 VIP</text>
+        </svg>`,
+      gamevault: `
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_6px_18px_rgba(6,182,212,0.65)]" fill="none">
+          <defs>
+            <linearGradient id="gvRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#78350f"/>
+            </linearGradient>
+            <radialGradient id="gvCore" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </radialGradient>
+          </defs>
+          <rect x="12" y="12" width="96" height="96" rx="26" fill="url(#gvCore)" stroke="url(#gvRim)" stroke-width="5"/>
+          <circle cx="60" cy="54" r="28" stroke="url(#gvRim)" stroke-width="4" fill="#082f49"/>
+          <circle cx="60" cy="54" r="10" fill="url(#gvRim)"/>
+          <line x1="60" y1="26" x2="60" y2="82" stroke="#fde047" stroke-width="3"/>
+          <line x1="32" y1="54" x2="88" y2="54" stroke="#fde047" stroke-width="3"/>
+          <rect x="18" y="84" width="84" height="18" rx="9" fill="#090d16" stroke="#22d3ee" stroke-width="1.5"/>
+          <text x="60" y="96" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="10.5" fill="#67e8f9">GAME VAULT</text>
+        </svg>`,
+      milkyway: `
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_6px_18px_rgba(168,85,247,0.7)]" fill="none">
+          <defs>
+            <radialGradient id="mwSpace" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#c084fc"/>
+              <stop offset="55%" stop-color="#4c1d95"/>
+              <stop offset="100%" stop-color="#090318"/>
+            </radialGradient>
+            <linearGradient id="mwSwirl" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="50%" stop-color="#f472b6"/>
+              <stop offset="100%" stop-color="#fde047"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="52" fill="url(#mwSpace)" stroke="url(#mwSwirl)" stroke-width="3.5"/>
+          <ellipse cx="60" cy="54" rx="44" ry="15" transform="rotate(-22 60 54)" stroke="url(#mwSwirl)" stroke-width="4"/>
+          <circle cx="60" cy="54" r="16" fill="#fde047"/>
+          <circle cx="66" cy="49" r="13" fill="#4c1d95"/>
+          <rect x="20" y="83" width="80" height="17" rx="8.5" fill="#1e1b4b" stroke="#e879f9" stroke-width="1.5"/>
+          <text x="60" y="94.5" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="10" fill="#f5d0fe">MILKY WAY</text>
+        </svg>`,
+      firekirin: `
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_6px_18px_rgba(239,68,68,0.7)]" fill="none">
+          <defs>
+            <radialGradient id="fkFire" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f97316"/>
+              <stop offset="60%" stop-color="#b91c1c"/>
+              <stop offset="100%" stop-color="#1f0505"/>
+            </radialGradient>
+            <linearGradient id="fkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="52" fill="url(#fkFire)" stroke="url(#fkGold)" stroke-width="4"/>
+          <path d="M60 20C72 34 86 44 82 62C79 74 68 80 60 80C52 80 41 74 38 62C34 44 48 34 60 20Z" fill="url(#fkGold)"/>
+          <path d="M60 33C67 42 73 49 70 60C68 67 64 71 60 71C56 71 52 67 50 60C47 49 53 42 60 33Z" fill="#dc2626"/>
+          <rect x="19" y="83" width="82" height="17" rx="8.5" fill="#2a0808" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="60" y="94.5" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="10.5" fill="#fef08a">FIRE KIRIN</text>
+        </svg>`,
+      orionstar: `
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_6px_20px_rgba(251,191,36,0.75)]" fill="none">
+          <defs>
+            <radialGradient id="osSpace" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="60%" stop-color="#311042"/>
+              <stop offset="100%" stop-color="#090418"/>
+            </radialGradient>
+            <linearGradient id="osStar" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef9c3"/>
+              <stop offset="50%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="52" fill="url(#osSpace)" stroke="url(#osStar)" stroke-width="4.5"/>
+          <polygon points="60,21 69,43 93,45 74,60 80,83 60,70 40,83 46,60 27,45 51,43" fill="url(#osStar)" stroke="#ffffff" stroke-width="1.5"/>
+          <rect x="17" y="83" width="86" height="17" rx="8.5" fill="#12082b" stroke="#fbbf24" stroke-width="1.5"/>
+          <text x="60" y="94.5" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="10" fill="#fde047">ORION STAR</text>
+        </svg>`,
+      vblink: `
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_6px_18px_rgba(59,130,246,0.75)]" fill="none">
+          <defs>
+            <linearGradient id="vbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1d4ed8"/>
+              <stop offset="50%" stop-color="#7e22ce"/>
+              <stop offset="100%" stop-color="#090d16"/>
+            </linearGradient>
+            <linearGradient id="vbBolt" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="100%" stop-color="#f472b6"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="52" fill="url(#vbBg)" stroke="#38bdf8" stroke-width="4"/>
+          <path d="M35 28L54 75H66L85 28H71L60 58L49 28H35Z" fill="url(#vbBolt)" stroke="#ffffff" stroke-width="1.5"/>
+          <rect x="24" y="83" width="72" height="17" rx="8.5" fill="#090d16" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="60" y="94.5" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="11" fill="#7dd3fc">VBLINK</text>
+        </svg>`,
+      ultrapanda: `
+        <svg viewBox="0 0 120 120" class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_6px_18px_rgba(16,185,129,0.7)]" fill="none">
+          <defs>
+            <radialGradient id="upBg" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#10b981"/>
+              <stop offset="65%" stop-color="#064e3b"/>
+              <stop offset="100%" stop-color="#041511"/>
+            </radialGradient>
+          </defs>
+          <circle cx="60" cy="60" r="52" fill="url(#upBg)" stroke="#fbbf24" stroke-width="4"/>
+          <circle cx="40" cy="34" r="9" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+          <circle cx="80" cy="34" r="9" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+          <ellipse cx="60" cy="54" rx="24" ry="20" fill="#ffffff"/>
+          <ellipse cx="50" cy="52" rx="6" ry="7" transform="rotate(-15 50 52)" fill="#0f172a"/>
+          <ellipse cx="70" cy="52" rx="6" ry="7" transform="rotate(15 70 52)" fill="#0f172a"/>
+          <circle cx="51" cy="50" r="2" fill="#34d399"/>
+          <circle cx="69" cy="50" r="2" fill="#34d399"/>
+          <ellipse cx="60" cy="61" rx="4" ry="2.5" fill="#0f172a"/>
+          <rect x="15" y="83" width="90" height="17" rx="8.5" fill="#041511" stroke="#34d399" stroke-width="1.5"/>
+          <text x="60" y="94.5" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="9.5" fill="#6ee7b7">ULTRA PANDA</text>
+        </svg>`
+    };
+
+    // Featured 7 Gaming Platforms Data
+    const defaultGames = [
+      { id: 1, title: "Orion Star", provider: "Official Flagship • Web & Mobile", category: "popular", logoKey: "orionstar", icon: "⭐", gradient: "from-amber-600 via-red-800 to-espresso-950", players: "2,480", badge: "OFFICIAL" },
+      { id: 2, title: "Juwa", provider: "Juwa 777 • Mobile & Online", category: "popular", logoKey: "juwa", icon: "👑", gradient: "from-rose-600 via-red-800 to-espresso-950", players: "1,940", badge: "HOT" },
+      { id: 3, title: "Game Vault", provider: "Game Vault 999 • Cross-Platform", category: "slots", logoKey: "gamevault", icon: "🔐", gradient: "from-orange-600 via-amber-800 to-espresso-950", players: "1,720", badge: "POPULAR" },
+      { id: 4, title: "Milky Way", provider: "Milky Way • Mobile & Web", category: "arcade", logoKey: "milkyway", icon: "🌌", gradient: "from-purple-700 via-red-900 to-espresso-950", players: "1,560", badge: "FREE PLAY" },
+      { id: 5, title: "Fire Kirin", provider: "Fire Kirin XYZ • Fish & Slots", category: "fish", logoKey: "firekirin", icon: "🐉", gradient: "from-red-600 via-orange-800 to-espresso-950", players: "2,110", badge: "TOP RATED" },
+      { id: 6, title: "VBlink", provider: "VBlink 777 • Mobile Platform", category: "mobile", logoKey: "vblink", icon: "⚡", gradient: "from-amber-500 via-orange-800 to-espresso-950", players: "1,390", badge: "MOBILE" },
+      { id: 7, title: "Ultra Panda", provider: "Ultra Panda Mobi • VIP Arcade", category: "mobile", logoKey: "ultrapanda", icon: "🐼", gradient: "from-emerald-600 via-teal-900 to-espresso-950", players: "1,650", badge: "VIP PLAY" }
+    ];
+
+    // App State
+    let state = {
+      xp: 350,
+      level: 1,
+      username: "VIP Guest",
+      category: "all",
+      wheelRotation: 0,
+      socials: {
+        tgUrl: "https://t.me/Ameliabutler36",
+        tgHandle: "@Ameliabutler36",
+      function addCustomGame(e) {
+      e.preventDefault();
+      const title = document.getElementById("new-game-title").value.trim();
+      const icon = document.getElementById("new-game-icon").value.trim() || "🔥";
+      const provider = document.getElementById("new-game-provider").value.trim() || "Mobile & Web";
+      state.customGames.unshift({
+        id: Date.now(),
+        title,
+        provider,
+        category: "popular",
+        icon,
+        gradient: "from-red-600 via-orange-700 to-espresso-950",
+        players: "NEW",
+        badge: "FEATURED"
+      });
+      saveState();
+      renderGames();
+      closeAdminModal();
+      e.target.reset();
+      showToast(`"${title}" added to Orion star - online & mobile free play gaming platforms online casino!`);
+    }
+      } catch (e) {
+        console.warn("State load skipped", e);
+      }
+      applySocialLinksToUI();
+      updateStatsUI();
+      renderGames();
+      renderVIPTiers();
+      renderLeaderboard();
+      resetMinesGame();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("selena_anderson_club_v1", JSON.stringify(state));
+      } catch (e) {
+        console.warn("State save skipped", e);
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "pointer-events-auto px-4 py-3 rounded-2xl bg-espresso-900/95 border border-amber-400 text-amber-200 shadow-2xl text-xs font-bold flex items-center gap-2 backdrop-blur-md transition-all duration-300";
+      toast.innerHTML = `<span>👑</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function triggerConfetti(containerEl) {
+      if (!containerEl) return;
+      const colors = ["#fbbf24", "#f97316", "#ef4444", "#fde047", "#ffffff"];
+      for (let i = 0; i < 22; i++) {
+        const dot = document.createElement("span");
+        dot.className = "confetti-piece";
+        dot.style.left = `${Math.random() * 95}%`;
+        dot.style.top = "10%";
+        dot.style.backgroundColor = colors[i % colors.length];
+        dot.style.animationDelay = `${Math.random() * 0.25}s`;
+        containerEl.appendChild(dot);
+        setTimeout(() => dot.remove(), 1500);
+      }
+    }
+
+    function updateStatsUI() {
+      document.getElementById("sidebar-lvl-badge").textContent = state.level;
+      document.getElementById("sidebar-lvl-text").textContent = state.level;
+      document.getElementById("sidebar-username").textContent = state.username;
+
+      const xpInLevel = state.xp % 1000;
+      const pct = Math.min(100, Math.round((xpInLevel / 1000) * 100));
+      document.getElementById("xp-progress-bar").style.width = `${pct}%`;
+      document.getElementById("xp-current").textContent = xpInLevel;
+    }
+
+    function addXP(amount) {
+      state.xp += amount;
+      const newLevel = Math.min(7, Math.floor(state.xp / 1000) + 1);
+      if (newLevel > state.level) {
+        state.level = newLevel;
+        showToast(`VIP Rank Up! Welcome to VIP Level ${state.level}!`);
+        renderVIPTiers();
+      }
+      updateStatsUI();
+      saveState();
+    }
+
+    function claimDailyBonus() {
+      state.coins += 5000;
+      addXP(150);
+      updateStatsUI();
+      saveState();
+      showToast("+5,000 Free-Play Coins added to your Selena Anderson balance!");
+    }
+
+    function applySocialLinksToUI() {
+      const { tgUrl, tgHandle, fbUrl, fbHandle } = state.socials;
+      const tgIds = ["sidebar-tg-link", "header-tg-link", "hero-tg-link", "card-tg-link", "banner-tg-link", "footer-tg-link", "modal-tg-link"];
+      const fbIds = ["sidebar-fb-link", "header-fb-link", "hero-fb-link", "card-fb-link", "banner-fb-link", "footer-fb-link", "modal-fb-link"];
+
+      tgIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = tgUrl;
+      });
+      fbIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = fbUrl;
+      });
+
+      document.getElementById("sidebar-tg-handle").textContent = tgHandle;
+      document.getElementById("sidebar-fb-handle").textContent = fbHandle;
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      renderGames();
+    }
+
+    function scrollPlatforms(offset) {
+      const grid = document.getElementById("games-grid");
+      grid.scrollBy({ left: offset, behavior: "smooth" });
+    }
+
+    function renderGames() {
+      const grid = document.getElementById("games-grid");
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const allGames = [...state.customGames, ...defaultGames];
+
+      const filtered = allGames.filter(game => {
+        const matchesCat = state.category === "all" || game.category === state.category;
+        const matchesSearch = game.title.toLowerCase().includes(query) || game.provider.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      grid.innerHTML = filtered.map(game => {
+        const logoVisual = game.logoKey && platformLogos[game.logoKey]
+          ? platformLogos[game.logoKey]
+          : `<span class="text-5xl sm:text-6xl drop-shadow-[0_6px_16px_rgba(0,0,0,0.6)]">${game.icon}</span>`;
+
+        return `
+        <div class="group game-card-hover rounded-2xl overflow-hidden bg-espresso-850 border border-orange-500/30 flex flex-col shadow-lg">
+          <div onclick="openGameModal(${game.id})" class="relative h-44 sm:h-48 bg-gradient-to-br ${game.gradient} p-3.5 flex flex-col justify-between overflow-hidden cursor-pointer">
+            <div class="flex items-center justify-between z-10">
+              <span class="px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-[10px] font-extrabold text-amber-300 border border-amber-400/40">
+                ${game.badge}
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-black/50 text-[10px] text-amber-100 font-semibold">
+                ● ${game.players}
+              </span>
+            </div>
+
+            <div class="my-auto flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+              ${logoVisual}
+            </div>
+
+            <div class="absolute inset-0 bg-espresso-950/75 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
+              <span class="px-4 py-2 rounded-full gold-cta-btn font-display font-extrabold text-xs uppercase tracking-wider shadow-lg">
+                ▶ Launch Demo
+              </span>
+            </div>
+          </div>
+
+          <div class="p-3.5 bg-espresso-900 flex-1 flex flex-col justify-between gap-2.5">
+            <div onclick="openGameModal(${game.id})" class="cursor-pointer">
+              <h3 class="font-display font-bold text-sm sm:text-base text-white truncate group-hover:text-amber-300 transition-colors">${game.title}</h3>
+              <p class="text-[11px] text-orange-200/70 truncate mt-0.5">${game.provider}</p>
+            </div>
+            <div class="pt-2 border-t border-orange-500/15 flex items-center justify-between gap-2">
+              <button onclick="openGameModal(${game.id})" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-300 font-bold text-[11px] cursor-pointer transition">
+                Demo
+              </button>
+              <a href="${state.socials.tgUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg sunset-btn text-white font-bold text-[11px] flex items-center gap-1 transition">
+                <span>Telegram</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join("");
+    }
+
+    function renderVIPTiers() {
+      const tiers = [
+        { lvl: 1, name: "Bronze Star", bonus: "1.0x", icon: "🥉" },
+        { lvl: 2, name: "Silver Flame", bonus: "1.2x", icon: "🥈" },
+        { lvl: 3, name: "Gold Crown", bonus: "1.5x", icon: "👑" },
+        { lvl: 4, name: "Ruby Dragon", bonus: "2.0x", icon: "🐉" },
+        { lvl: 5, name: "Amber Elite", bonus: "2.5x", icon: "🔥" },
+        { lvl: 6, name: "Royal Diamond", bonus: "3.0x", icon: "💎" },
+        { lvl: 7, name: "Selena Legend", bonus: "5.0x", icon: "🏆" }
+      ];
+
+      document.getElementById("vip-tiers-container").innerHTML = tiers.map(t => {
+        const unlocked = state.level >= t.lvl;
+        return `
+          <div class="p-3 rounded-2xl border ${unlocked ? 'bg-gradient-to-b from-amber-500/25 to-espresso-950 border-amber-400' : 'bg-espresso-950/75 border-orange-500/20 opacity-65'} text-center space-y-1.5 transition">
+            <div class="text-2xl">${t.icon}</div>
+            <div class="font-display font-black text-xs text-white">LVL ${t.lvl}</div>
+            <div class="text-[11px] font-bold text-amber-300 truncate">${t.name}</div>
+            <div class="inline-block px-2 py-0.5 rounded-full bg-black/45 text-[10px] font-bold text-orange-200">${t.bonus} Bonus</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderLeaderboard() {
+      document.getElementById("leaderboard-body").innerHTML = recentPlays.map(r => `
+        <tr class="hover:bg-white/5 transition">
+          <td class="py-3 px-4 font-bold text-white">${r.game}</td>
+          <td class="py-3 px-4 text-orange-100">${r.user}</td>
+          <td class="py-3 px-4 text-amber-300 font-semibold">${r.mode}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-orange-500/25 text-amber-300 font-extrabold text-xs">${r.mult}</span></td>
+          <td class="py-3 px-4 text-right font-display font-extrabold text-amber-300">${r.status}</td>
+        </tr>
+      `).join("");
+    }
+
+    function recordLiveWin(gameName, mult, statusText = "VIP Active") {
+      recentPlays.unshift({
+        game: gameName,
+        user: state.username,
+        mode: "Interactive",
+        mult,
+        status: statusText
+      });
+      if (recentPlays.length > 6) recentPlays.pop();
+      renderLeaderboard();
+    }
+
+    // Platform Demo Modal Logic
+    let currentGame = null;
+    function openGameModal(gameId) {
+      const allGames = [...state.customGames, ...defaultGames];
+      currentGame = allGames.find(g => g.id === gameId) || allGames[0];
+      document.getElementById("modal-game-title").textContent = currentGame.title;
+      const iconBox = document.getElementById("modal-game-icon");
+      if (currentGame.logoKey && platformLogos[currentGame.logoKey]) {
+        iconBox.innerHTML = platformLogos[currentGame.logoKey].replace('w-24 h-24 sm:w-28 sm:h-28', 'w-9 h-9');
+      } else {
+        iconBox.innerHTML = `<span class="text-2xl">${currentGame.icon}</span>`;
+      }
+      document.getElementById("modal-platform-tag").textContent = currentGame.provider;
+      document.getElementById("game-result-msg").textContent = `Test ${currentGame.title} in demo mode!`;
+      const modal = document.getElementById("game-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeGameModal() {
+      const modal = document.getElementById("game-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function playFreeSpin() {
+      const symbols = ["👑", "🔥", "⭐", "💎", "🐉", "🎰"];
+      const r1 = document.getElementById("reel-1");
+      const r2 = document.getElementById("reel-2");
+      const r3 = document.getElementById("reel-3");
+      const msg = document.getElementById("game-result-msg");
+
+      msg.textContent = "Spinning golden reels...";
+      let ticks = 0;
+      const timer = setInterval(() => {
+        r1.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        r2.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        r3.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        ticks++;
+        if (ticks >= 10) {
+          clearInterval(timer);
+          const s1 = symbols[Math.floor(Math.random() * symbols.length)];
+          const s2 = Math.random() < 0.55 ? s1 : symbols[Math.floor(Math.random() * symbols.length)];
+          const s3 = Math.random() < 0.38 ? s1 : symbols[Math.floor(Math.random() * symbols.length)];
+          r1.textContent = s1;
+          r2.textContent = s2;
+          r3.textContent = s3;
+
+          if (s1 === s2 && s2 === s3) {
+            msg.innerHTML = `<span class="text-amber-300 font-extrabold">TRIPLE ${s1} MATCH! +120 VIP XP earned!</span>`;
+            triggerConfetti(document.getElementById("game-modal-box"));
+            recordLiveWin(currentGame ? currentGame.title : "Orion Star", "5.0x", "Triple Match");
+          } else if (s1 === s2 || s2 === s3 || s1 === s3) {
+            msg.innerHTML = `<span class="text-emerald-300 font-bold">Nice Pair Match! +120 VIP XP earned!</span>`;
+            recordLiveWin(currentGame ? currentGame.title : "Orion Star", "2.0x", "Pair Match");
+          } else {
+            msg.textContent = "Spin again to match symbols and earn VIP XP!";
+          }
+
+          addXP(120);
+          saveState();
+        }
+      }, 60);
+    }
+
+    // Golden Fortune Spin Wheel Modal
+    let wheelSpinning = false;
+    function openDailyWheelModal() {
+      const modal = document.getElementById("wheel-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeDailyWheelModal() {
+      const modal = document.getElementById("wheel-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function spinFortuneWheel() {
+      if (wheelSpinning) return;
+      wheelSpinning = true;
+      const segments = ["250 XP", "150 XP", "500 XP", "200 XP", "300 XP", "1,000 XP"];
+      const idx = Math.floor(Math.random() * segments.length);
+      const xpReward = [250, 150, 500, 200, 300, 1000][idx];
+      const extraSpin = 1440 + (360 - idx * 60 - 30);
+      state.wheelRotation += extraSpin;
+
+      const svg = document.getElementById("fortune-wheel-svg");
+      svg.style.transform = `rotate(${state.wheelRotation}deg)`;
+      document.getElementById("wheel-status-msg").textContent = "Spinning the Golden Fortune Wheel...";
+
+      setTimeout(() => {
+        wheelSpinning = false;
+        addXP(xpReward);
+        saveState();
+        recordLiveWin("Golden Wheel", "SPIN", `+${xpReward} XP`);
+        document.getElementById("wheel-status-msg").innerHTML = `<span class="text-amber-300 font-extrabold">🎉 You earned +${xpReward} VIP XP!</span>`;
+        showToast(`Fortune Wheel Prize: +${xpReward} VIP XP!`);
+      }, 2650);
+    }
+
+    // Lucky Dice Modal
+    function openDiceModal() {
+      const modal = document.getElementById("dice-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closeDiceModal() {
+      const modal = document.getElementById("dice-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    function rollLuckyDice(choice) {
+      const d1 = Math.floor(Math.random() * 6) + 1;
+      const d2 = Math.floor(Math.random() * 6) + 1;
+      const total = d1 + d2;
+      document.getElementById("die-1").textContent = d1;
+      document.getElementById("die-2").textContent = d2;
+
+      const won = (choice === "low" && total <= 6) || (choice === "high" && total >= 8);
+      if (won) {
+        document.getElementById("dice-result-msg").innerHTML = `<span class="text-emerald-300">Rolled ${total}! Great call (+150 VIP XP)!</span>`;
+        recordLiveWin("Lucky Dice", "2.0x", "+150 XP");
+        addXP(150);
+      } else {
+        document.getElementById("dice-result-msg").textContent = `Rolled ${total}. Try another roll (+75 VIP XP)!`;
+        addXP(75);
+      }
+      saveState();
+    }
+
+    // Treasure Mines Modal
+    let bombIndex = 0;
+    let minesOver = false;
+    function openMinesModal() {
+      const modal = document.getElementById("mines-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closeMinesModal() {
+      const modal = document.getElementById("mines-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    function resetMinesGame() {
+      bombIndex = Math.floor(Math.random() * 9);
+      minesOver = false;
+      document.getElementById("mines-status-msg").textContent = "Tap any golden tile to reveal a gem!";
+      const grid = document.getElementById("mines-grid");
+      grid.innerHTML = Array.from({ length: 9 }, (_, i) => `
+        <button onclick="revealMineTile(this, ${i})" class="h-16 rounded-xl bg-gradient-to-br from-amber-500 to-orange-700 hover:brightness-110 border border-amber-300 font-display font-black text-xl text-espresso-950 shadow cursor-pointer transition">
+          ?
+        </button>
+      `).join("");
+    }
+    function revealMineTile(btn, idx) {
+      if (minesOver || btn.dataset.revealed) return;
+      btn.dataset.revealed = "true";
+      if (idx === bombIndex) {
+        minesOver = true;
+        btn.className = "h-16 rounded-xl bg-red-700 border border-red-400 text-2xl flex items-center justify-center";
+        btn.textContent = "💥";
+        document.getElementById("mines-status-msg").innerHTML = `<span class="text-red-300">Boom! Hit the Fire Bomb. Start a New Board!</span>`;
+      } else {
+        btn.className = "h-16 rounded-xl bg-emerald-600 border border-amber-300 text-2xl flex items-center justify-center";
+        btn.textContent = "💎";
+        addXP(100);
+        saveState();
+        recordLiveWin("Treasure Mines", "GEM", "+100 XP");
+        document.getElementById("mines-status-msg").innerHTML = `<span class="text-amber-300">Found a Gem! +100 VIP XP earned!</span>`;
+      }
+    }
+
+    // Admin / Links & Games Uploader Modal
+    function openAdminModal() {
+      document.getElementById("input-tg-url").value = state.socials.tgUrl;
+      document.getElementById("input-tg-handle").value = state.socials.tgHandle;
+      document.getElementById("input-fb-url").value = state.socials.fbUrl;
+      document.getElementById("input-fb-handle").value = state.socials.fbHandle;
+      const modal = document.getElementById("admin-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closeAdminModal() {
+      const modal = document.getElementById("admin-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    function saveSocialLinks(e) {
+      e.preventDefault();
+      state.socials.tgUrl = document.getElementById("input-tg-url").value.trim();
+      state.socials.tgHandle = document.getElementById("input-tg-handle").value.trim();
+      state.socials.fbUrl = document.getElementById("input-fb-url").value.trim();
+      state.socials.fbHandle = document.getElementById("input-fb-handle").value.trim();
+      applySocialLinksToUI();
+      saveState();
+      closeAdminModal();
+      showToast("Telegram & Facebook links updated!");
+    }
+    function addCustomGame(e) {
+      e.preventDefault();
+      const title = document.getElementById("new-game-title").value.trim();
+      const icon = document.getElementById("new-game-icon").value.trim() || "🔥";
+      const provider = document.getElementById("new-game-provider").value.trim() || "Mobile & Web";
+      state.customGames.unshift({
+        id: Date.now(),
+        title,
+        provider,
+        category: "popular",
+        icon,
+        gradient: "from-red-600 via-orange-700 to-espresso-950",
+        players: "NEW",
+        badge: "FEATURED"
+      });
+      saveState();
+      renderGames();
+      closeAdminModal();
+      e.target.reset();
+      showToast(`"${title}" added to Selena Anderson Club!`);
+    }
+
+    // VIP Nickname Modal
+    function openAuthModal() {
+      const modal = document.getElementById("auth-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+    function closeAuthModal() {
+      const modal = document.getElementById("auth-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+    function savePlayerProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById("player-name-input").value.trim();
+      if (name) {
+        state.username = name;
+        updateStatsUI();
+        saveState();
+        closeAuthModal();
+        showToast(`Welcome to Orion star - online & mobile free play gaming platforms online casino, ${name}!`);
+      }
+    }
+
+    // Mobile Sidebar Toggle
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById("sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const isClosed = sidebar.classList.contains("-translate-x-full");
+      if (isClosed) {
+        sidebar.classList.remove("-translate-x-full");
+        backdrop.classList.remove("hidden");
+      } else {
+        sidebar.classList.add("-translate-x-full");
+        backdrop.classList.add("hidden");
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", loadState);
+  </script>
+</body>
+</html>
